@@ -6,7 +6,8 @@ plugins {
 android {
     namespace = "com.selfdelivery"
     compileSdk {
-        version = release(37)
+        // Compose BOM 2026.11.01 (Compose 1.13) exige compileSdk >= 37.1
+        version = release(37) { minorApiLevel = 2 }
     }
 
     defaultConfig {
