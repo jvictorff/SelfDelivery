@@ -14,3 +14,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+DEVLOG.md
+/docs
+/.idea/deviceManager.xml
+/.idea/git_toolbox_prj.xml
