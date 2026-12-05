@@ -1,4 +1,6 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.order
+
+import com.selfdelivery.core.domain.model.common.Money
 
 sealed interface PaymentMethod {
     data object Paid : PaymentMethod

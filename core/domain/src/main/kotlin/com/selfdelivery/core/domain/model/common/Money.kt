@@ -1,4 +1,4 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.common
 
 import java.math.BigDecimal
 import java.math.RoundingMode

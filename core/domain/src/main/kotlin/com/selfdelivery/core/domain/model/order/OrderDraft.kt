@@ -1,5 +1,9 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.order
 
+import com.selfdelivery.core.domain.model.common.Address
+import com.selfdelivery.core.domain.model.common.Money
+import com.selfdelivery.core.domain.model.common.PhoneNumber
+import com.selfdelivery.core.domain.model.sender.SenderId
 import kotlin.uuid.Uuid
 
 @JvmInline
