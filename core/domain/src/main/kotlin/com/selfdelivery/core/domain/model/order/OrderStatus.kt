@@ -1,4 +1,4 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.order
 
 
 import kotlin.time.Instant

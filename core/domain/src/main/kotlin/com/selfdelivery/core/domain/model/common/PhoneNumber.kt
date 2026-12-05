@@ -1,4 +1,4 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.common
 
 @JvmInline
 value class PhoneNumber private constructor(val value: String) {

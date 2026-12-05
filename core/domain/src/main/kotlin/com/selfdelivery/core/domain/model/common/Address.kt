@@ -1,4 +1,4 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.common
 
 data class Address(
     val completeAddress: String,

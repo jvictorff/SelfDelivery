@@ -8,15 +8,15 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
 }
 
-// Mesmo nível de bytecode do módulo :app (Java 11), para o app poder consumir este módulo.
+// Mesmo nível de bytecode do módulo :app (Java 17), para o app poder consumir este módulo.
 java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_11
+        jvmTarget = JvmTarget.JVM_17
     }
 }
 
@@ -24,7 +24,13 @@ dependencies {
     // Flow e suspend fazem parte do contrato do domínio (ex.: repositórios que emitem atualizações).
     api(libs.kotlinx.coroutines.core)
 
+    testImplementation(platform(libs.junit.bom))
     testImplementation(kotlin("test"))
+    testImplementation(libs.junit.jupiter.params)
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.turbine)
+}
+
+tasks.test {
+    useJUnitPlatform()
 }

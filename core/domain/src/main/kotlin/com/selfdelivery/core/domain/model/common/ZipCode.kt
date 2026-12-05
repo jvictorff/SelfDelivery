@@ -1,4 +1,4 @@
-package com.selfdelivery.core.domain.model
+package com.selfdelivery.core.domain.model.common
 
 @JvmInline
 value class ZipCode private constructor(val value: String) {
