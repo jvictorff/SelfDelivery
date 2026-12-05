@@ -8,15 +8,15 @@ plugins {
     alias(libs.plugins.kotlin.jvm)
 }
 
-// Mesmo nível de bytecode do módulo :app (Java 11), para o app poder consumir este módulo.
+// Mesmo nível de bytecode do módulo :app (Java 17), para o app poder consumir este módulo.
 java {
-    sourceCompatibility = JavaVersion.VERSION_11
-    targetCompatibility = JavaVersion.VERSION_11
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 kotlin {
     compilerOptions {
-        jvmTarget = JvmTarget.JVM_11
+        jvmTarget = JvmTarget.JVM_17
     }
 }
 
