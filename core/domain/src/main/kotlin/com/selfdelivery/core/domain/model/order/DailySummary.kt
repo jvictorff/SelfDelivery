@@ -2,36 +2,37 @@ package com.selfdelivery.core.domain.model.order
 
 import com.selfdelivery.core.domain.model.common.Money
 
-data class DailySummary(val cashCollected: Money, val earnings: Money,val delivered: Int, val failed: Int) {
-
+data class DailySummary(
+    val cashCollected: Money,
+    val earnings: Money,
+    val delivered: Int,
+    val failed: Int,
+) {
     companion object {
         fun from(orders: List<Order>): DailySummary {
-            var totalEarned = Money.ZERO
-            var cashReceived = Money.ZERO
-            var totalDelivered = 0
-            var totalFailed = 0
-
-            for (order in orders) {
-                if (order.orderStatus is OrderStatus.Delivered || order.orderStatus is OrderStatus.Returned) {
-                    totalDelivered += 1
-                }
-
-                if (order.orderStatus is OrderStatus.Delivered && order.paymentMethod is PaymentMethod.Cash && order.totalCost != null) {
-                    cashReceived = cashReceived.plus(order.totalCost)
-                }
-
-                totalEarned = order.deliveryFee?.plus(totalEarned) ?: totalEarned
-                totalFailed = if (order.orderStatus is OrderStatus.Canceled ||
-                    order.orderStatus is OrderStatus.Declined
-                ) totalFailed + 1 else totalFailed
+            val delivered = orders.count {
+                it.orderStatus is OrderStatus.Delivered || it.orderStatus is OrderStatus.Returned
             }
+
+            val failed = orders.count {
+                it.orderStatus is OrderStatus.Canceled || it.orderStatus is OrderStatus.Declined
+            }
+
+            val cashCollected = orders
+                .filter { it.orderStatus is OrderStatus.Delivered && it.paymentMethod is PaymentMethod.Cash }
+                .mapNotNull { it.totalCost }
+                .fold(Money.ZERO) { acc, cost -> acc + cost }
+
+            val earnings = orders
+                .mapNotNull { it.deliveryFee }
+                .fold(Money.ZERO) { acc, fee -> acc + fee }
+
             return DailySummary(
-                earnings = totalEarned,
-                cashCollected = cashReceived,
-                delivered = totalDelivered,
-                failed = totalFailed
+                cashCollected = cashCollected,
+                earnings = earnings,
+                delivered = delivered,
+                failed = failed,
             )
         }
     }
-
 }
