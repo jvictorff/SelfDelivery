@@ -1,8 +1,6 @@
 package com.selfdelivery.core.domain.model.order
 
-import com.selfdelivery.core.domain.model.common.Address
 import com.selfdelivery.core.domain.model.common.Money
-import com.selfdelivery.core.domain.model.common.PhoneNumber
 import java.math.BigDecimal
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -10,38 +8,8 @@ import kotlin.test.assertFailsWith
 import kotlin.time.Instant
 
 class OrderTest {
-
-    private val pickupAddress = Address("Rua dos bobos, N0", null, null, null, null, null)
-    private val deliveryAddress = Address("Rua dos espertos, N1000", null, null, null, null, null)
-    private val receiverPhone = PhoneNumber.from("38992018223")!!
-
     private val orderValue = Money.ofReais(BigDecimal("50"))
     private val oneCent = Money.ofCents(1)
-
-    /** Pedido válido por padrão. Cada teste muda só o que está testando. */
-    private fun anOrder(
-        status: OrderStatus = OrderStatus.InTransit,
-        pickupAddress: Address? = this.pickupAddress,
-        description: String? = null,
-        observation: String? = null,
-        receiverName: String? = null,
-        paymentMethod: PaymentMethod? = null,
-        totalCost: Money? = null
-
-    ) = Order(
-        orderId = OrderId.generate(),
-        senderId = null,
-        description = description,
-        observation = observation,
-        pickupAddress = pickupAddress,
-        totalCost = totalCost,
-        deliveryFee = null,
-        paymentMethod = paymentMethod,
-        orderStatus = status,
-        receiverName = receiverName,
-        receiverPhoneNumber = receiverPhone,
-        deliveryAddress = deliveryAddress,
-    )
 
     // --- Invariantes ---
 
@@ -54,7 +22,7 @@ class OrderTest {
 
     @Test
     fun `pedido para coletar com endereço de coleta é criado`() {
-        assertEquals(pickupAddress, anOrder(status = OrderStatus.ToCollect).pickupAddress)
+        assertEquals(defaultPickupAddress, anOrder(status = OrderStatus.ToCollect).pickupAddress)
     }
 
     @Test
