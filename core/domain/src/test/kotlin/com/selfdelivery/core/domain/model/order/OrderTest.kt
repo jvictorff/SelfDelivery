@@ -1,7 +1,9 @@
 package com.selfdelivery.core.domain.model.order
 
 import com.selfdelivery.core.domain.model.common.Address
+import com.selfdelivery.core.domain.model.common.Money
 import com.selfdelivery.core.domain.model.common.PhoneNumber
+import java.math.BigDecimal
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -13,6 +15,9 @@ class OrderTest {
     private val deliveryAddress = Address("Rua dos espertos, N1000", null, null, null, null, null)
     private val receiverPhone = PhoneNumber.from("38992018223")!!
 
+    private val orderValue = Money.ofReais(BigDecimal("50"))
+    private val oneCent = Money.ofCents(1)
+
     /** Pedido válido por padrão. Cada teste muda só o que está testando. */
     private fun anOrder(
         status: OrderStatus = OrderStatus.InTransit,
@@ -20,15 +25,18 @@ class OrderTest {
         description: String? = null,
         observation: String? = null,
         receiverName: String? = null,
+        paymentMethod: PaymentMethod? = null,
+        totalCost: Money? = null
+
     ) = Order(
         orderId = OrderId.generate(),
         senderId = null,
         description = description,
         observation = observation,
         pickupAddress = pickupAddress,
-        totalCost = null,
+        totalCost = totalCost,
         deliveryFee = null,
-        paymentMethod = null,
+        paymentMethod = paymentMethod,
         orderStatus = status,
         receiverName = receiverName,
         receiverPhoneNumber = receiverPhone,
@@ -65,6 +73,29 @@ class OrderTest {
     fun `nome do destinatário aceita até o limite e recusa acima dele`() {
         anOrder(receiverName = "a".repeat(Order.MAX_NAME))
         assertFailsWith<IllegalArgumentException> { anOrder(receiverName = "a".repeat(Order.MAX_NAME + 1)) }
+    }
+
+    @Test
+    fun `troco aceita a partir do valor a cobrar e recusa abaixo dele`() {
+        anOrder(paymentMethod = PaymentMethod.Cash(orderValue + oneCent), totalCost = orderValue)
+        anOrder(paymentMethod = PaymentMethod.Cash(orderValue), totalCost = orderValue)
+        assertFailsWith<IllegalArgumentException> {
+            anOrder(paymentMethod = PaymentMethod.Cash(orderValue - oneCent), totalCost = orderValue)
+        }
+    }
+
+    @Test
+    fun `troco sem valor a cobrar é um erro`() {
+        assertFailsWith<IllegalArgumentException>(
+            message = "Troco para $orderValue sem custo total é um erro. "
+        ) {
+            anOrder(paymentMethod = PaymentMethod.Cash(orderValue), totalCost = null)
+        }
+    }
+
+    @Test
+    fun `dinheiro sem troco e sem valor a cobrar é aceito`() {
+        anOrder(paymentMethod = PaymentMethod.Cash(changeFor = null), totalCost = null)
     }
 
     // --- Transições ---

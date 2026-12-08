@@ -61,6 +61,15 @@ data class Order (
                 "Nome não pode ter mais de $MAX_NAME caracteres"
             }
         }
+
+        if (paymentMethod is PaymentMethod.Cash && paymentMethod.changeFor != null) {
+            requireNotNull(totalCost){
+                "o Troco para ${paymentMethod.changeFor} deveria ter um valor total para ser cobrado"
+            }
+            require(paymentMethod.changeFor >= totalCost){
+                "O troco para ${paymentMethod.changeFor} não pode ser menor que $totalCost"
+            }
+        }
     }
 
     fun changeStatusTo(status: OrderStatus): Order {
