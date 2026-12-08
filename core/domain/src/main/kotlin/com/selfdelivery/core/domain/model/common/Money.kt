@@ -29,6 +29,9 @@ value class Money private constructor(val cents: Long) : Comparable<Money> {
         return Money(cents - other.cents)
     }
 
+    fun toBigDecimal(): BigDecimal = BigDecimal.valueOf(cents, 2)
+    override fun toString(): String = toBigDecimal().toPlainString()
+
     companion object {
         val ZERO = Money(0)
 
